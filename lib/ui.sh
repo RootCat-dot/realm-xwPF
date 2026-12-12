@@ -36,7 +36,7 @@ _update_sub_script() {
 }
 
 download_realm_ocr_script() {
-    local script_url="https://raw.githubusercontent.com/zywe03/realm-xwPF/main/xw_realm_OCR.sh"
+    local script_url="${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/xw_realm_OCR.sh"
     local target_path="/etc/realm/xw_realm_OCR.sh"
 
     _update_sub_script "$script_url" "$target_path" "realm配置识别脚本"
@@ -608,14 +608,14 @@ get_gmt8_time() {
 }
 
 download_failover_script() {
-    local script_url="https://raw.githubusercontent.com/zywe03/realm-xwPF/main/xwFailover.sh"
+    local script_url="${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/xwFailover.sh"
     local target_path="/etc/realm/xwFailover.sh"
 
     _update_sub_script "$script_url" "$target_path" "故障转移脚本"
 }
 
 download_speedtest_script() {
-    local script_url="https://raw.githubusercontent.com/zywe03/realm-xwPF/main/speedtest.sh"
+    local script_url="${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/speedtest.sh"
     local target_path="/etc/realm/speedtest.sh"
 
     _update_sub_script "$script_url" "$target_path" "测速脚本"
@@ -650,7 +650,7 @@ failover_management_menu() {
 }
 
 port_traffic_dog_menu() {
-    local script_url="https://raw.githubusercontent.com/zywe03/realm-xwPF/main/port-traffic-dog.sh"
+    local script_url="${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/port-traffic-dog.sh"
     local dog_script="/usr/local/bin/port-traffic-dog.sh"
 
     if [[ ! -f "$dog_script" || ! -x "$dog_script" ]]; then
