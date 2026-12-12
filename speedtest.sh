@@ -1341,7 +1341,7 @@ show_main_menu() {
 manual_update_script() {
     echo -e "${YELLOW}正在检查脚本更新...${NC}"
 
-    local script_url="https://raw.githubusercontent.com/zywe03/realm-xwPF/main/speedtest.sh"
+    local script_url="${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/speedtest.sh"
     local remote_ver=$(curl -sL --connect-timeout $SHORT_CONNECT_TIMEOUT --max-time $SHORT_MAX_TIMEOUT         "$script_url" 2>/dev/null |         grep -E '^SCRIPT_VERSION=' | head -1 | cut -d'"' -f2)
 
     if [ -z "$remote_ver" ]; then
