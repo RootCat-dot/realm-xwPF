@@ -86,7 +86,7 @@ download_from_sources() {
 get_latest_realm_version() {
     echo -e "${YELLOW}获取最新版本信息...${NC}" >&2
 
-    local latest_version=$(curl -sL --connect-timeout $SHORT_CONNECT_TIMEOUT --max-time $SHORT_MAX_TIMEOUT "https://github.com/zhboner/realm/releases" 2>/dev/null | \
+    local latest_version=$(curl -sL --connect-timeout $SHORT_CONNECT_TIMEOUT --max-time $SHORT_MAX_TIMEOUT "${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://github.com/zhboner/realm/releases" 2>/dev/null | \
         head -2100 | \
         sed -n 's|.*releases/tag/v\([0-9.]*\).*|v\1|p' | head -1)
 
@@ -235,7 +235,7 @@ install_realm() {
                 ;;
         esac
 
-        DOWNLOAD_URL="https://github.com/zhboner/realm/releases/download/${LATEST_VERSION}/realm-${ARCH}.tar.gz"
+        DOWNLOAD_URL="${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://github.com/zhboner/realm/releases/download/${LATEST_VERSION}/realm-${ARCH}.tar.gz"
         echo -e "${BLUE}目标文件: realm-${ARCH}.tar.gz${NC}"
 
         local file_path="$(pwd)/realm.tar.gz"
@@ -772,7 +772,7 @@ smart_install() {
     if [ "${_SKIP_SCRIPT_UPDATE:-}" != "1" ]; then
         echo -e "${YELLOW}正在检查脚本更新...${NC}"
         local remote_ver=$(curl -sL --connect-timeout $SHORT_CONNECT_TIMEOUT --max-time $SHORT_MAX_TIMEOUT \
-            "https://raw.githubusercontent.com/zywe03/realm-xwPF/main/lib/core.sh" 2>/dev/null | \
+            "${GH_PROXY_PREFIX:-https://gh-proxy.com/}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/lib/core.sh" 2>/dev/null | \
             grep -E '^SCRIPT_VERSION=' | head -1 | cut -d'"' -f2)
 
         if [ -n "$remote_ver" ] && [ "$remote_ver" != "$SCRIPT_VERSION" ]; then
