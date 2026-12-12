@@ -7,7 +7,9 @@ INSTALL_DIR="/usr/local/bin"
 LIB_DIR="$INSTALL_DIR/lib"
 SHORTCUT_PATH="/usr/local/bin/pf"
 
-REPO_RAW_URL="https://raw.githubusercontent.com/zywe03/realm-xwPF/main"
+GH_PROXY_PREFIX="${GH_PROXY_PREFIX:-https://gh-proxy.com/}"
+REPO_RAW_URL="${GH_PROXY_PREFIX}https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main"
+export GH_PROXY_PREFIX REPO_RAW_URL
 
 # 模块列表（加载顺序）
 LIB_FILES=("core.sh" "rules.sh" "server.sh" "realm.sh" "ui.sh")
@@ -21,18 +23,21 @@ _NC='\033[0m'
 # 先写临时文件再原子替换：curl/wget -o 会直接截断目标，下载中断时半截文件会覆盖原文件
 _download() {
     local url="$1" target="$2"
-    local tmp_dir tmp
+    local tmp_dir tmp try_url
+    local -a urls=("$url" "${url/gh-proxy.com/v6.gh-proxy.org}" "${url#https://gh-proxy.com/}")
     tmp_dir=$(mktemp -d "${target}.download.XXXXXX") || return 1
     tmp="$tmp_dir/file"
 
-    if { curl -fsSL --connect-timeout 10 --max-time 60 "$url" -o "$tmp" 2>/dev/null && [ -s "$tmp" ]; } ||
-       { wget -q -T 10 -t 1 -O "$tmp" "$url" 2>/dev/null && [ -s "$tmp" ]; }; then
+    for try_url in "${urls[@]}"; do
+        if { curl -fsSL --connect-timeout 10 --max-time 60 "$try_url" -o "$tmp" 2>/dev/null && [ -s "$tmp" ]; } ||
+           { wget -q -T 10 -t 1 -O "$tmp" "$try_url" 2>/dev/null && [ -s "$tmp" ]; }; then
         if mv -fT -- "$tmp" "$target"; then
             rmdir "$tmp_dir"
             return 0
+            fi
         fi
-    fi
-    rm -f -- "$tmp"
+        rm -f -- "$tmp"
+    done
     rmdir "$tmp_dir"
     return 1
 }
