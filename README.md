@@ -1,3 +1,23 @@
+# Realm xwPF 国内直连二改版
+
+> 本仓库是 zywe03/realm-xwPF 的二改 Fork，专门为中国大陆 VPS 直连环境开发。原项目功能不变，只改下载链路：脚本、模块、Realm 程序本体默认经 GitHub 加速源下载，阿里云杭州等国内机器无需代理即可一键安装与更新。
+
+## 国内直连一键安装
+
+```bash
+wget -qO- https://gh-proxy.com/https://raw.githubusercontent.com/RootCat-dot/realm-xwPF/main/xwPF.sh | sudo bash -s install
+```
+
+## 二改内容
+
+- 全部下载地址（脚本、lib 模块、Realm 程序、端口流量狗、测速、故障转移等可选脚本）默认走 `https://gh-proxy.com/` 加速前缀，不再直连 raw.githubusercontent.com / github.com
+- 下载失败自动切换备用源：gh-proxy → v6.gh-proxy.org → GitHub 直连
+- 加速源可自定义：安装前设置环境变量 `GH_PROXY_PREFIX` 即可换源，例如 `GH_PROXY_PREFIX=https://v6.gh-proxy.org/`
+- 更新不还原：加速逻辑写在脚本内部，脚本自更新后仍然走加速源，无需每次手动 sed 替换
+- 原项目：zywe03/realm-xwPF，MIT 协议；Realm 核心：zhboner/realm
+
+---
+
 # Realm 全功能一键网络转发管理,纯脚本快速搭建中转服务器
 
 [中文](README.md) | [English](docs/README_EN.md) | [端口流量狗脚本介绍](docs/port-traffic-dog-README.md)
