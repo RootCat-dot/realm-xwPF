@@ -19,6 +19,24 @@ wget -qO- https://gh-proxy.com/https://raw.githubusercontent.com/RootCat-dot/rea
 - 支持自定义加速前缀：安装前设置环境变量 `GH_PROXY_PREFIX` 即可换加速源
 - 更新后加速地址保持不变，不需要每次手动 sed 替换
 
+## 建议开启 BBR
+
+转发机和落地机都建议开启 BBR（Google 开发、Linux 内核自带的 TCP 拥塞控制算法）。默认的 cubic 在抖动链路上丢包就降速，中转链路跳数多、抖动叠加时卡顿明显；BBR 按带宽发包，不怕抖动。阿里云等国内云厂默认未开启，装完转发顺手开一下。
+
+查询是否开启：
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+```
+
+显示 `bbr` + `fq` 为已开启，`cubic` 为未开启。开启：
+
+```bash
+echo "net.core.default_qdisc=fq" >> /etc/sysctl.conf
+echo "net.ipv4.tcp_congestion_control=bbr" >> /etc/sysctl.conf
+sysctl -p
+```
+
 ## 致谢与许可
 
 - 原项目：[zywe03/realm-xwPF](https://github.com/zywe03/realm-xwPF)，MIT License
